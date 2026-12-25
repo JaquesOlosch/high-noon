@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High Noon – Western-Duell für Mac und Windows</title>
+<meta name="description" content="Warte auf die Glocke. Zieh. Triff. Ein Western-Duell in Ego-Sicht, kostenlos für Mac und Windows.">
+<meta property="og:title" content="High Noon">
+<meta property="og:description" content="Ein Western-Duell in Ego-Sicht, kostenlos für Mac und Windows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7d1d1b">
+<link rel="icon" href="media/icon.png">
+<link rel="preload" as="image" href="media/hero.jpg">
+<style>
+:root{color-scheme:light;--red:#7d1d1b;--deep:#4d100f;--ink:#26130b;--sand:#dcb58a;--sky:#a9c4dc;--gold:#ffc845;--pale:#fbeed6;
+--slab:Rockwell,"Rockwell Nova","Roboto Slab","Bookman Old Style",Georgia,serif;--text:"Avenir Next","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h2{font:700 clamp(32px,4.6vw,52px)/1.05 var(--slab);text-wrap:balance}
+h3{font:700 24px/1.15 var(--slab)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.lead{max-width:60ch;margin-top:14px;font-size:19px}
+
+.hero{position:relative;height:min(100svh,1000px);min-height:600px;overflow:hidden;background:var(--sky)}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero .top{position:absolute;inset:0 0 auto;padding:clamp(28px,5vh,56px) 16px 0;text-align:center}
+.hero h1 img{width:min(820px,88vw);margin:auto}
+.hero .tag{margin-top:16px;font:700 clamp(19px,2.3vw,28px)/1.2 var(--slab);color:var(--pale);text-shadow:0 0 5px var(--ink),0 0 5px var(--ink),0 2px 8px var(--ink)}
+.hero .low{position:absolute;inset:auto 0 0;padding:90px 16px clamp(20px,4vh,40px);text-align:center;background:linear-gradient(transparent,#26130bd9 75%);color:var(--pale)}
+.get{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 28px;border:3px solid var(--ink);border-radius:6px;background:var(--gold);color:var(--ink);font:700 20px/1.1 var(--slab);text-decoration:none;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{background:#ffd76f}.btn:active{transform:translateY(4px);box-shadow:none}
+.btn[aria-disabled]{background:#d9c39a;box-shadow:none;cursor:default}.btn[aria-disabled]:active{transform:none}
+.low p{margin-top:16px;font-size:15px}
+
+.trailer{background:var(--red);color:var(--pale)}
+.trailer .in{display:grid;gap:28px}
+.trailer video{width:100%;aspect-ratio:16/9;background:#000;border:6px solid var(--ink);border-radius:6px}
+
+.play{background:var(--sand)}
+.row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.row:nth-of-type(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.row:nth-of-type(even) figure{order:2}
+.row p{margin-top:10px}
+figure{margin:0;position:relative}
+figure video{width:100%;aspect-ratio:16/9;border:5px solid var(--ink);border-radius:6px;background:var(--ink)}
+.snd{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:var(--pale);color:var(--ink);font:600 15px var(--text);cursor:pointer}
+.snd[aria-pressed=true]{background:var(--gold)}
+
+.boss{background:var(--deep);color:var(--pale)}
+.boss ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.boss li img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.boss h3{margin-top:14px;color:var(--gold)}
+.boss li b{font-weight:600}
+
+.speed{background:var(--sky)}
+.speed .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bars{display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+.bars i{display:flex;align-items:center;justify-content:flex-end;height:46px;padding-right:12px;border-radius:0 5px 5px 0;background:var(--ink);color:var(--pale);font:700 19px var(--slab)}
+.bars .b i{background:#a3211d}
+.bars dt{font-weight:600}
+.key{font-size:15px;margin-top:14px}
+
+.down{background:var(--red);color:var(--pale)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:36px}
+.two .btn{margin:18px 0;width:100%}
+.two dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}
+.two dt{font-weight:600}
+.note{margin-top:14px;font-size:15.5px}
+.ctrl{margin-top:48px;padding-top:28px;border-top:3px solid var(--pale)}
+.ctrl dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.ctrl dt{font:700 20px/1.2 var(--slab);color:var(--gold)}
+
+footer{background:var(--ink);color:var(--pale);padding:32px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+footer a{display:inline-block;padding:4px 0}
+
+@media(max-width:820px){.row,.row:nth-of-type(even),.speed .in,.two{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even) figure{order:0}.boss ol,.ctrl dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>video{object-position:50% 100%}}
+@media(max-width:480px){.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <video id="hero" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="top">
+    <h1><img src="media/wordmark.svg" alt="High Noon"></h1>
+    <p class="tag">Warte auf die Glocke. Zieh. Triff.</p>
+  </div>
+  <div class="low">
+    <div class="get">
+      <a class="btn" data-dl="mac" href="#download">Für Mac laden</a>
+      <a class="btn" data-dl="win" href="#download">Für Windows laden</a>
+    </div>
+    <p>Western-Duell in Ego-Sicht. Kostenlos, ohne Anmeldung.</p>
+  </div>
+</header>
+
+<main>
+<section class="band trailer" id="trailer">
+  <div class="in">
+    <h2>Zwei Revolver, eine Glocke</h2>
+    <video controls playsinline preload="none" poster="media/trailer.jpg" src="media/trailer.mp4" aria-label="Trailer zu High Noon, 38 Sekunden mit Ton"></video>
+  </div>
+</section>
+
+<section class="band play">
+  <div class="in">
+    <h2>Schnell ziehen reicht nicht. Du musst auch treffen.</h2>
+    <article class="row">
+      <figure><video data-clip src="media/duell.mp4" poster="media/duell.jpg" muted loop playsinline preload="none" aria-label="Duell mit Kopfschuss"></video></figure>
+      <div><h3>Das Duell</h3><p>Der Revolver steckt im Holster, der Gegner steht dir gegenüber. Beim Glockenschlag ziehst du, zielst und drückst ab. Je schneller und genauer dein Schuss, desto mehr Punkte. Sitzt schon der erste, gibt es 300 extra.</p><p>Wer vor der Glocke zieht, verliert 250 Punkte. Beim zweiten Mal wird geschossen.</p></div>
+    </article>
+    <article class="row">
+      <figure><video data-clip src="media/trick.mp4" poster="media/trick.jpg" muted loop playsinline preload="none" aria-label="Hut weggeschossen, Gegner entwaffnet"></video></figure>
+      <div><h3>Kunstschüsse</h3><p>Schieß ihm den Hut vom Kopf und kassiere 250 Punkte, solange du dir die Zeit nehmen kannst. Oder triff den Waffenarm und entwaffne ihn.</p></div>
+    </article>
+    <article class="row">
+      <figure><video data-clip src="media/jubel.mp4" poster="media/jubel.jpg" muted loop playsinline preload="none" aria-label="Zuschauer jubeln am Straßenrand"></video></figure>
+      <div><h3>Die Stadt schaut zu</h3><p>Beim ersten Duell stehen vier Leute am Rand. Mit jedem Sieg werden es mehr, bis Straße, Gehsteige und Balkone mit 53 Zuschauern voll sind. Triffst du, jubeln sie.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="band boss">
+  <div class="in">
+    <h2>Jeder fünfte Gegner ist ein Mini-Boss</h2>
+    <p class="lead">Er steckt den ersten Körpertreffer weg und bringt doppelte Punkte. Vorher wird die Straße still.</p>
+    <article class="row">
+      <figure><video data-clip src="media/boss.mp4" poster="media/boss.jpg" muted loop playsinline preload="none" aria-label="Auftritt des Mini-Bosses El Cuervo"></video></figure>
+      <div><h3>Mit eigenem Auftritt</h3><p>Erst siehst du nur Stiefel im Staub. Dann kommt der Name. Dann bist du dran.</p></div>
+    </article>
+    <ol>
+      <li><img src="media/cuervo.jpg" alt="El Cuervo, ganz in Schwarz mit rotem Halstuch" loading="lazy" width="640" height="800"><h3>El Cuervo</h3><p><b>Gegner 5.</b> Wo er geht, kreisen die Krähen.</p></li>
+      <li><img src="media/jack.jpg" alt="Iron Jack mit Augenklappe und Vollbart" loading="lazy" width="640" height="800"><h3>Iron Jack</h3><p><b>Gegner 10.</b> Trägt die Kugeln seiner Feinde als Knöpfe.</p></li>
+      <li><img src="media/richter.jpg" alt="Der Richter mit grauem Bart und Sheriffstern" loading="lazy" width="640" height="800"><h3>Der Richter</h3><p><b>Gegner 15.</b> Sein Urteil steht immer schon fest.</p></li>
+      <li><img src="media/muerte.jpg" alt="Santa Muerte mit rotem Poncho und Maske" loading="lazy" width="640" height="800"><h3>Santa Muerte</h3><p><b>Gegner 20.</b> Niemand hat je sein Gesicht gesehen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band speed">
+  <div class="in">
+    <div><h2>So viel Zeit bleibt dir</h2><p class="lead">Jeder Gegner schießt früher als der letzte. Die Zeit läuft ab dem Glockenschlag. Triffst du bis dahin nicht, fängst du bei Gegner 1 wieder an. Nur dein Rekord bleibt.</p></div>
+    <div>
+      <dl class="bars">
+        <div><dt>Gegner 1</dt><dd><i style="width:100%">2,5 s</i></dd></div>
+        <div class="b"><dt>Gegner 5</dt><dd><i style="width:72%">1,8 s</i></dd></div>
+        <div class="b"><dt>Gegner 10</dt><dd><i style="width:48%">1,2 s</i></dd></div>
+        <div class="b"><dt>Gegner 15</dt><dd><i style="width:37%">0,9 s</i></dd></div>
+        <div class="b"><dt>Gegner 20</dt><dd><i style="width:32%">0,8 s</i></dd></div>
+      </dl>
+      <p class="key">Rot sind die Mini-Bosse. Durchschnittswerte, jedes Duell weicht etwas ab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band down" id="download">
+  <div class="in">
+    <h2>Lade High Noon</h2>
+    <div class="two">
+      <div>
+        <h3>Mac</h3>
+        <a class="btn" data-dl="mac" href="#download">Für Mac laden (DMG)</a>
+        <dl><dt>System</dt><dd>macOS 11 oder neuer</dd><dt>Rechner</dt><dd>Apple Silicon und Intel, getestet auf Apple M2</dd><dt>Größe</dt><dd id="macsize">rund 166 MB</dd></dl>
+        <p class="note">Öffne die Datei und ziehe High Noon in den Ordner Programme.</p>
+      </div>
+      <div>
+        <h3>Windows</h3>
+        <a class="btn" data-dl="win" href="#download">Für Windows laden (ZIP)</a>
+        <dl><dt>System</dt><dd>Windows 10 oder 11, 64 Bit</dd><dt>Rechner</dt><dd>Grafikkarte mit Vulkan-Unterstützung</dd><dt>Größe</dt><dd>137 MB</dd></dl>
+        <p class="note">Entpacke die ZIP-Datei ganz und starte „High Noon.exe“. Zeigt Windows „Der Computer wurde durch Windows geschützt“, liegt das an der fehlenden Windows-Signatur. Klicke dann auf „Weitere Informationen“ und „Trotzdem ausführen“.</p>
+      </div>
+    </div>
+    <div class="ctrl">
+      <h3>Steuerung</h3>
+      <dl><div><dt>Maus</dt><dd>Zielen</dd></div><div><dt>Linksklick</dt><dd>Ziehen, dann schießen</dd></div><div><dt>Leertaste</dt><dd>Wie Linksklick</dd></div><div><dt>Esc</dt><dd>Zurück ins Menü, dort beenden</dd></div></dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <span>© 2026 Tim Kühnert</span>
+  <span>Gebaut mit Godot und Blender. Sounds mit Stable Audio 3, Powered by Stability AI.</span>
+  <a href="lizenzen.txt">Lizenzen</a>
+</div></footer>
+
+<script>
+{
+  const base = 'https://github.com/JaquesOlosch/high-noon/releases/latest/download/';
+  const files = {mac: 'High-Noon-Mac.dmg', win: 'High-Noon-Windows.zip'};
+  const macReady = false;   // auf true setzen, sobald High-Noon-Mac.dmg im Release liegt
+  for (const a of document.querySelectorAll('[data-dl]')) {
+    if (a.dataset.dl === 'mac' && !macReady) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Mac folgt in Kürze'; }
+    else a.href = base + files[a.dataset.dl];
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('hero');
+  if (still) { hero.removeAttribute('autoplay'); hero.pause(); }
+
+  // Clips laufen stumm, solange sie zu sehen sind; Ton schaltet man pro Clip ein
+  const clips = [...document.querySelectorAll('[data-clip]')];
+  const label = (b, on) => { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Ton aus' : 'Ton an'; };
+  for (const v of clips) {
+    if (still) v.controls = true;
+    const b = document.createElement('button');
+    b.className = 'snd'; b.type = 'button'; label(b, false);
+    if (!still) v.after(b);
+    b.onclick = () => {
+      const on = v.muted;
+      for (const o of clips) { o.muted = true; if (o.nextElementSibling) label(o.nextElementSibling, false); }
+      v.muted = !on; label(b, on);
+      if (on) { v.currentTime = 0; v.play(); }
+    };
+  }
+  const seen = new IntersectionObserver(es => { for (const e of es) {
+    const v = e.target;
+    if (e.isIntersecting && !still) v.play().catch(() => {});
+    else { v.pause(); if (!v.muted) { v.muted = true; label(v.nextElementSibling, false); } }
+  } }, {threshold: .35});
+  clips.forEach(v => seen.observe(v));
+  document.querySelector('.trailer video').addEventListener('play', () => { for (const o of clips) { o.muted = true; if (o.nextElementSibling) label(o.nextElementSibling, false); } });
+}
+</script>
+</body>
+</html>
