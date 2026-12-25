@@ -170,7 +170,7 @@ footer a{display:inline-block;padding:4px 0}
       <div>
         <h3>Mac</h3>
         <a class="btn" data-dl="mac" href="#download">Für Mac laden (DMG)</a>
-        <dl><dt>System</dt><dd>macOS 11 oder neuer</dd><dt>Rechner</dt><dd>Apple Silicon und Intel, getestet auf Apple M2</dd><dt>Größe</dt><dd id="macsize">rund 166 MB</dd></dl>
+        <dl><dt>System</dt><dd>macOS 11 oder neuer</dd><dt>Rechner</dt><dd>Apple Silicon und Intel, getestet auf Apple M2</dd><dt>Größe</dt><dd id="macsize">165 MB</dd></dl>
         <p class="note">Öffne die Datei und ziehe High Noon in den Ordner Programme.</p>
       </div>
       <div>
@@ -198,7 +198,7 @@ footer a{display:inline-block;padding:4px 0}
 {
   const base = 'https://github.com/JaquesOlosch/high-noon/releases/latest/download/';
   const files = {mac: 'High-Noon-Mac.dmg', win: 'High-Noon-Windows.zip'};
-  const macReady = false;   // auf true setzen, sobald High-Noon-Mac.dmg im Release liegt
+  const macReady = true;   // auf true setzen, sobald High-Noon-Mac.dmg im Release liegt
   for (const a of document.querySelectorAll('[data-dl]')) {
     if (a.dataset.dl === 'mac' && !macReady) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Mac folgt in Kürze'; }
     else a.href = base + files[a.dataset.dl];
