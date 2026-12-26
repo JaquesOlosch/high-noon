@@ -1,6 +1,6 @@
 # High Noon
 
-Western-Duell in Ego-Sicht für Mac und Windows. Warte auf die Glocke. Zieh. Triff.
+Western-Duell in Ego-Sicht für Mac, Windows und Steam Deck. Warte auf die Glocke. Zieh. Triff.
 
 Hier liegen die Webseite und die [Downloads](https://github.com/JaquesOlosch/high-noon/releases/latest).
 
